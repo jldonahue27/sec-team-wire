@@ -1,0 +1,15 @@
+{
+  "name": "sec-team-wire",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch-news": "node scripts/fetch-news.js",
+    "watch-news": "node scripts/schedule.js",
+    "serve": "npx http-server . -p 8080"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "rss-parser": "^3.13.0"
+  }
+}

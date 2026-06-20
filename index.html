@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEC Football — Team Wire</title>
+<meta name="description" content="Live wire coverage for all 16 SEC football programs — recruiting, injuries, coaching moves, and roster news, one team at a time.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SEC Team Wire — live coverage for all 16 SEC football programs">
+<meta property="og:description" content="Recruiting, injuries, coaching moves, and roster news for every SEC team — one team at a time, refreshed every 4 hours.">
+<meta property="og:image" content="assets/sec-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0a0c'/%3E%3Crect x='4' y='4' width='5' height='24' fill='%239e1b32'/%3E%3Ctext x='14' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23ededE7'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0c;
+    --panel: #14141770;
+    --panel-solid: #15151a;
+    --hairline: rgba(237, 234, 226, 0.10);
+    --hairline-strong: rgba(237, 234, 226, 0.22);
+    --paper: #ededE7;
+    --paper-dim: #a5a39c;
+    --accent: #9e1b32;
+    --accent-soft: rgba(158, 27, 50, 0.16);
+    --accent-text: #e8a3ae;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-serif: 'Source Serif 4', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: auto; min-height: 100%; overflow: visible; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 10px;
+    background: var(--ink);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, var(--accent-soft), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 100% 20%, rgba(255,255,255,0.035), transparent 55%);
+    color: var(--paper);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .frame {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    border: 10px solid var(--ink);
+    box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 95;
+    transition: background 0.4s ease;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width: 640px) {
+    .frame { border-width: 5px; }
+  }
+
+  /* ---------- Ambient atmosphere ---------- */
+  .atmosphere {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .atmosphere::before,
+  .atmosphere::after {
+    content: '';
+    position: absolute;
+    width: 1200px;
+    height: 1200px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+  .atmosphere::before {
+    top: -30%;
+    left: -20%;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+    animation: drift-a 26s ease-in-out infinite;
+  }
+  .atmosphere::after {
+    bottom: -30%;
+    right: -20%;
+    background: radial-gradient(circle, rgba(255,255,255,0.04), transparent 70%);
+    animation: drift-b 32s ease-in-out infinite;
+  }
+  @keyframes drift-a {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(60px, 40px, 0) scale(1.08); }
+  }
+  @keyframes drift-b {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-50px, -30px, 0) scale(1.1); }
+  }
+
+  .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: 480px;
+    margin-left: -240px;
+    margin-top: -240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    filter: blur(24px);
+    opacity: 0;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+    transition: opacity 0.5s ease;
+  }
+  .cursor-glow.active { opacity: 0.16; }
+
+  main, header, nav, footer { position: relative; z-index: 2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atmosphere::before, .atmosphere::after { animation: none; }
+    .cursor-glow { display: none; }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Ticker / team selector ---------- */
+  .ticker {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(10,10,12,0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    box-shadow: 0 12px 28px -16px rgba(0,0,0,0.7);
+  }
+  .ticker-scroll {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, transparent, black 14px, black calc(100% - 14px), transparent);
+  }
+  .ticker-scroll::-webkit-scrollbar { display: none; }
+  .ticker-track { display: flex; align-items: stretch; }
+  .ticker-tile { scroll-snap-align: center; }
+
+  .ticker-brand {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    border-right: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--paper-dim);
+    white-space: nowrap;
+  }
+  .ticker-brand strong {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 4px;
+  }
+  .sync-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--paper-dim);
+    transition: background 0.3s ease;
+  }
+  .sync-status.syncing .sync-dot {
+    background: var(--accent);
+    animation: sync-pulse 1s ease-in-out infinite;
+  }
+  .sync-status.live .sync-dot { background: #5cb87a; }
+  .sync-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  @keyframes sync-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sync-status.syncing .sync-dot { animation: none; }
+  }
+
+  .ticker-tile {
+    flex: 0 0 auto;
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--hairline);
+    color: var(--paper-dim);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 0 14px 0 12px;
+    height: 46px;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .ticker-tile:hover { color: var(--paper); background: rgba(255,255,255,0.03); filter: brightness(1.15); }
+  .ticker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    opacity: 0.55;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ticker-tile:hover .ticker-dot,
+  .ticker-tile.active .ticker-dot {
+    opacity: 1;
+    box-shadow: 0 0 8px 1px currentColor;
+  }
+  .ticker-tile::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  .ticker-tile.active {
+    color: var(--paper);
+    background: var(--accent-soft);
+  }
+  .ticker-tile.active::after { transform: scaleX(1); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    border-bottom: 1px solid var(--hairline);
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 30px 50px -30px rgba(0,0,0,0.65);
+  }
+
+  .hero-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(48px, 9vw, 96px) clamp(20px, 6vw, 64px) clamp(40px, 6vw, 64px);
+    position: relative;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: -40px;
+    z-index: -2;
+    background-image: url('assets/sec-hero.png');
+    background-size: cover;
+    background-position: var(--hero-photo-pos, center 55%);
+    filter: grayscale(0.15) brightness(0.85) contrast(1.08);
+    transition: transform 0.2s linear;
+    will-change: transform;
+  }
+
+  .hero-tint {
+    position: absolute;
+    inset: -40px;
+    z-index: -2;
+    background: var(--accent);
+    opacity: 0.32;
+    mix-blend-mode: color;
+    transition: background 0.4s ease;
+  }
+
+  .hero-emblem {
+    position: absolute;
+    right: clamp(16px, 5vw, 64px);
+    bottom: 0;
+    width: clamp(170px, 24vw, 300px);
+    height: clamp(220px, 32vw, 360px);
+    z-index: -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .hero-emblem-glow {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+    opacity: 0.9;
+    transition: background 0.4s ease;
+  }
+  .hero-emblem-logo {
+    width: 78%;
+    height: 78%;
+    margin-bottom: 4%;
+    background-image: var(--logo-img, none);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, black 0%, black 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, black 0%, black 72%, transparent 100%);
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+    position: relative;
+  }
+  .hero-emblem-mark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0;
+  }
+  .hero-emblem-mark span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+  .hero-emblem-logo:not([data-has-logo]) .hero-emblem-mark { opacity: 0.9; }
+
+  .hero-emblem-caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+  }
+
+  @media (max-width: 760px) {
+    .hero-emblem { display: none; }
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, var(--ink) 0%, rgba(10,10,12,0.18) 30%, rgba(10,10,12,0.35) 60%, var(--ink) 96%),
+      linear-gradient(100deg, var(--ink) 0%, rgba(10,10,12,0.65) 30%, transparent 58%),
+      radial-gradient(ellipse 900px 500px at 80% 20%, var(--accent-soft), transparent 65%);
+    box-shadow: inset 0 0 140px 40px rgba(0,0,0,0.55);
+    transition: background 0.4s ease;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent 70%);
+    transition: background 0.4s ease;
+    z-index: 1;
+  }
+
+  .hero-rail {
+    position: absolute;
+    left: clamp(20px, 6vw, 64px);
+    top: clamp(48px, 9vw, 96px);
+    bottom: 40px;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0.85;
+  }
+
+  .hero-inner { padding-left: 28px; }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .hero-eyebrow .sep { color: var(--paper-dim); }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 22px;
+    max-width: 16ch;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.8);
+  }
+
+  .hero-dek {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+    color: var(--paper-dim);
+    max-width: 52ch;
+    margin: 0 0 28px;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.7);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--paper-dim);
+    letter-spacing: 0.04em;
+  }
+  .hero-meta strong { color: var(--paper); font-weight: 500; }
+
+  /* page-load entrance */
+  .hero-inner > * {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.6s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.02s; }
+  .hero-headline { animation-delay: 0.08s; }
+  .hero-dek { animation-delay: 0.16s; }
+  .hero-meta { animation-delay: 0.22s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------- Feed ---------- */
+  .feed {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px clamp(20px, 6vw, 64px) 100px;
+  }
+
+  .feed-label {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    padding: 40px 0 18px 16px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 4px;
+  }
+  .feed-label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 28px;
+    bottom: 14px;
+    width: 3px;
+    background: var(--accent);
+    transition: background 0.4s ease;
+  }
+
+  .story-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 18px;
+    gap: 24px;
+    align-items: start;
+    padding: 34px 20px;
+    border-bottom: 1px solid var(--hairline);
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, padding-left 0.25s ease;
+  }
+  .story-row:hover {
+    background: rgba(255,255,255,0.025);
+    border-left-color: var(--accent);
+    padding-left: 26px;
+    filter: brightness(1.08);
+    box-shadow: inset 0 0 60px -20px var(--accent-soft);
+  }
+
+  .story-row.feature {
+    position: relative;
+    grid-template-columns: 1fr;
+    background: var(--panel-solid);
+    border: 1px solid var(--hairline-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    padding: 22px 24px;
+    margin-bottom: 10px;
+    box-shadow: 0 24px 40px -28px rgba(0,0,0,0.7);
+  }
+  .story-row.feature .story-cat {
+    grid-row: 1;
+    padding-top: 0;
+    margin-bottom: 10px;
+  }
+  .story-row.feature .story-headline { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+  .story-row.feature .story-arrow { position: absolute; top: 22px; right: 24px; }
+  .story-row.feature:hover {
+    padding-left: 24px;
+    transform: translateY(-2px);
+    box-shadow: 0 28px 46px -26px rgba(0,0,0,0.8);
+  }
+
+  .story-row-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    margin-bottom: 4px;
+  }
+  .story-row.compact {
+    grid-template-columns: 1fr 14px;
+    grid-template-rows: auto auto;
+    align-items: start;
+    padding: 28px 4px;
+  }
+  .story-row.compact .story-cat {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-top: 0;
+    margin-bottom: 8px;
+  }
+  .story-row.compact .story-body { grid-column: 1; grid-row: 2; }
+  .story-row.compact .story-arrow { grid-column: 2; grid-row: 2; }
+  .story-row.compact .story-headline { font-size: 1.05rem; }
+  .story-row.compact .story-detail { grid-column: 1; }
+  .story-row-pair .story-row.compact:first-child { border-right: 1px solid var(--hairline); padding-right: 24px; }
+  .story-row-pair .story-row.compact:last-child { padding-left: 24px; }
+  @media (max-width: 760px) {
+    .story-row-pair { grid-template-columns: 1fr; gap: 0; }
+    .story-row-pair .story-row.compact:first-child { border-right: none; border-bottom: 1px solid var(--hairline); padding-right: 4px; }
+    .story-row-pair .story-row.compact:last-child { padding-left: 4px; }
+  }
+
+  .story-detail {
+    grid-column: 2;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease;
+  }
+  .story-row.open .story-detail {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 14px;
+    padding: 14px;
+    margin-left: -14px;
+    background: rgba(255,255,255,0.035);
+    border-left: 2px solid var(--accent);
+  }
+  .story-byline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .story-source {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--paper-dim);
+  }
+  .story-source a { color: var(--paper); border-bottom: 1px solid var(--accent); }
+
+  .story-cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    padding-top: 4px;
+  }
+  .story-time {
+    display: block;
+    color: var(--paper-dim);
+    margin-top: 6px;
+    font-size: 10px;
+  }
+
+  .story-headline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    line-height: 1.18;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .story-dek {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--paper-dim);
+    margin: 0;
+    max-width: 64ch;
+  }
+
+  .story-arrow {
+    color: var(--paper-dim);
+    font-size: 18px;
+    padding-top: 6px;
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+  .story-row:hover .story-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+  .story-row.open .story-arrow {
+    transform: rotate(90deg);
+    color: var(--accent);
+  }
+
+  footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px clamp(20px, 6vw, 64px) 48px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--paper-dim);
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-mark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+  }
+  .footer-note {
+    margin-top: 10px;
+    color: var(--paper-dim);
+    opacity: 0.7;
+  }
+  .footer-top {
+    background: transparent;
+    border: 1px solid var(--hairline-strong);
+    color: var(--paper-dim);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .footer-top:hover { border-color: var(--accent); color: var(--paper); }
+
+  @media (max-width: 640px) {
+    .story-row { grid-template-columns: 1fr 14px; }
+    .story-detail { grid-column: 1; }
+    .story-cat { display: none; }
+    .hero-rail { display: none; }
+    .hero-inner { padding-left: 0; }
+    .hero-meta { flex-direction: column; gap: 6px; }
+    .ticker-tile { padding: 0 12px; font-size: 12px; }
+    .ticker-brand { padding: 0 12px; }
+    .ticker-brand > span:not(.sync-status) { display: none; }
+    .sync-label { display: none; }
+    .story-row { padding: 20px 12px; }
+    .story-row:hover { padding-left: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-inner > * { animation: none; opacity: 1; transform: none; }
+    .story-row, .ticker-tile, .story-arrow { transition: none; }
+  }
+
+  /* ---------- Trivia ---------- */
+  .trivia-trigger {
+    flex: 0 0 auto;
+    align-self: center;
+    appearance: none;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    margin: 0 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 14px -4px var(--accent);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .trivia-trigger:hover {
+    background: var(--accent);
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 18px -3px var(--accent);
+  }
+
+  .trivia-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5,5,6,0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .trivia-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+  .trivia-modal {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.05), transparent 140px),
+      var(--panel-solid);
+    border: 1px solid var(--hairline-strong);
+    max-width: 560px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 28px clamp(20px, 4vw, 36px) 32px;
+    position: relative;
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+  }
+  .trivia-overlay.open .trivia-modal { transform: translateY(0) scale(1); }
+  .trivia-modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent 70%);
+  }
+
+  .trivia-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--paper-dim);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .trivia-close:hover { color: var(--paper); }
+
+  .trivia-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .trivia-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+
+  .trivia-progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 22px;
+  }
+  .trivia-progress span {
+    flex: 1;
+    height: 3px;
+    background: var(--hairline);
+  }
+  .trivia-progress span.done { background: var(--accent); }
+
+  .trivia-question {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 18px;
+  }
+
+  .trivia-options { display: flex; flex-direction: column; gap: 10px; }
+  .trivia-option {
+    text-align: left;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--hairline-strong);
+    color: var(--paper);
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  }
+  .trivia-option:hover:not(:disabled) { transform: translateX(2px); }
+  .trivia-option:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .trivia-option:disabled { cursor: default; }
+  .trivia-option.correct { border-color: var(--accent); background: var(--accent-soft); color: var(--paper); font-weight: 500; }
+  .trivia-option.incorrect { border-color: var(--hairline-strong); background: rgba(237,234,226,0.03); color: var(--paper-dim); text-decoration: line-through; }
+  .trivia-tag {
+    float: right;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .trivia-option.correct .trivia-tag { color: var(--accent); }
+  .trivia-option.incorrect .trivia-tag { color: var(--paper-dim); }
+
+  .trivia-next {
+    margin-top: 20px;
+    background: var(--accent);
+    border: none;
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px 18px;
+    cursor: pointer;
+    display: none;
+  }
+  .trivia-next.show { display: inline-block; }
+
+  .trivia-result { text-align: center; padding: 12px 0; }
+  .trivia-ring-wrap { position: relative; width: 140px; height: 140px; margin: 4px auto 18px; }
+  .trivia-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .trivia-ring-track { fill: none; stroke: var(--hairline-strong); stroke-width: 6; }
+  .trivia-ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);
+  }
+  .trivia-ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .trivia-score {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .trivia-score-of { font-family: var(--font-mono); font-size: 11px; color: var(--paper-dim); margin-top: 2px; }
+  .trivia-result p { color: var(--paper-dim); margin: 0 0 24px; }
+  .trivia-actions { display: flex; gap: 10px; justify-content: center; }
+  .trivia-actions button {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  .trivia-actions .primary { background: var(--accent); border: none; color: var(--paper); }
+  .trivia-actions .secondary { background: transparent; border: 1px solid var(--hairline-strong); color: var(--paper); }
+
+  @media (max-width: 480px) {
+    .trivia-trigger { font-size: 10px; padding: 8px 10px; margin: 0 6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trivia-overlay, .trivia-modal { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+<div class="trivia-overlay" id="trivia-overlay" role="dialog" aria-modal="true" aria-labelledby="trivia-title">
+  <div class="trivia-modal">
+    <button class="trivia-close" id="trivia-close" aria-label="Close trivia">&times;</button>
+    <p class="trivia-eyebrow">SEC Trivia · 1990&ndash;2025</p>
+    <h2 class="trivia-title" id="trivia-title">Test your SEC knowledge</h2>
+    <div id="trivia-body"></div>
+  </div>
+</div>
+
+<nav class="ticker" id="ticker" aria-label="Select SEC team"></nav>
+
+<header class="hero">
+  <div class="hero-photo" id="hero-photo" aria-hidden="true"></div>
+  <div class="hero-tint" aria-hidden="true"></div>
+  <div class="hero-emblem" aria-hidden="true">
+    <div class="hero-emblem-glow"></div>
+    <div class="hero-emblem-logo" id="hero-emblem-logo">
+      <div class="hero-emblem-mark"><span id="hero-emblem-code">SEC</span></div>
+    </div>
+    <p class="hero-emblem-caption" id="hero-emblem-caption"></p>
+  </div>
+  <div class="hero-content">
+    <div class="hero-rail" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="hero-tag">Lead story</span>
+        <span class="sep">·</span>
+        <span id="hero-team-name">Alabama</span>
+      </p>
+      <h1 class="hero-headline" id="hero-headline"></h1>
+      <p class="hero-dek" id="hero-dek"></p>
+      <div class="hero-meta">
+        <span><strong id="hero-time"></strong></span>
+        <span id="hero-city"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="feed">
+  <p class="feed-label">Full wire</p>
+  <div id="feed-list"></div>
+</main>
+
+<footer>
+  <div class="footer-row">
+    <span class="footer-mark">SEC WIRE</span>
+    <span>16 programs · refreshed every 4 hours</span>
+    <button class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+  </div>
+  <p class="footer-note">Stories aggregated from public sources with attribution · scores and team data for identification only · build demo, not an official SEC product</p>
+</footer>
+
+<script>
+let TEAMS = [
+  { code: "ALA", name: "Alabama", city: "Tuscaloosa, AL", color: "#9e1b32", coach: "Kalen DeBoer",
+    hero: { tag: "Coaching · lead", headline: "New OL coach brought in to fix the trenches", dek: "The hire nobody outside Tuscaloosa is talking about — and the one that decides September.", time: "2 hr ago" },
+    feed: [
+      { cat: "Recruiting", time: "5 hr ago", headline: "Four-star linebacker from Mobile commits to the Tide", dek: "He grew up wearing crimson on Fridays. Today he made it permanent." },
+      { cat: "Injuries", time: "1 day ago", headline: "Starting safety cleared for full contact", dek: "Good news out of the training room ahead of fall camp." },
+      { cat: "Roster", time: "2 days ago", headline: "Depth chart shuffle at tight end", dek: "Two sophomores are pushing hard for the starting job." },
+      { cat: "Schedule", time: "3 days ago", headline: "Season opener gets kickoff time, national TV slot", dek: "Mark the calendar — primetime in week one." }
+    ]
+  },
+  { code: "AUB", name: "Auburn", city: "Auburn, AL", color: "#dd550c", coach: "Alex Golesh",
+    hero: { tag: "Transfer portal · lead", headline: "Auburn lands a graduate transfer at safety", dek: "A grad transfer with SEC starts under his belt walks into a wide-open room.", time: "3 hr ago" },
+    feed: [
+      { cat: "Coaching", time: "1 day ago", headline: "New special teams coordinator hired", dek: "A unit that cost games last fall gets a full reset." },
+      { cat: "Recruiting", time: "2 days ago", headline: "In-state edge rusher flips from rival", dek: "A late push from the staff pays off on the trail." }
+    ]
+  },
+  { code: "ARK", name: "Arkansas", city: "Fayetteville, AR", color: "#9d2235", coach: "Ryan Silverfield",
+    hero: { tag: "Roster · lead", headline: "Quarterback room gets a clear pecking order", dek: "The staff isn't hiding the plan anymore — there's a starter, and there's a plan B.", time: "6 hr ago" },
+    feed: [
+      { cat: "Schedule", time: "1 day ago", headline: "Non-conference slate finalized for next season", dek: "One more Power Four name added to the early schedule." },
+      { cat: "Injuries", time: "4 days ago", headline: "Wide receiver expected back for camp", dek: "A spring injury wasn't as serious as first feared." }
+    ]
+  },
+  { code: "FLA", name: "Florida", city: "Gainesville, FL", color: "#fa4616", coach: "Jon Sumrall",
+    hero: { tag: "Recruiting · lead", headline: "Five-star tight end sets commitment date", dek: "The Swamp is the heavy favorite heading into decision day.", time: "4 hr ago" },
+    feed: [
+      { cat: "Coaching", time: "2 days ago", headline: "Defensive staff adds an analyst with NFL ties", dek: "A small hire with a big scouting network behind it." },
+      { cat: "Roster", time: "3 days ago", headline: "Offensive line continues to take shape", dek: "A juco addition gives the room real depth for the first time in years." }
+    ]
+  },
+  { code: "UGA", name: "Georgia", city: "Athens, GA", color: "#ba0c2f", coach: "Kirby Smart",
+    hero: { tag: "Schedule · lead", headline: "September opener gets kickoff time and TV deal", dek: "Mark the calendar between Athens and the road trip everyone's already talking about.", time: "1 hr ago" },
+    feed: [
+      { cat: "Roster", time: "1 day ago", headline: "Depth chart shuffle at tight end heading into August", dek: "Two sophomores are pushing hard for the starting job." },
+      { cat: "Recruiting", time: "2 days ago", headline: "Top in-state safety commits to the Dawgs", dek: "Another defensive back stays home for good." },
+      { cat: "Coaching", time: "5 days ago", headline: "Defensive coordinator extension finalized", dek: "Continuity at the top of the call sheet for another three years." }
+    ]
+  },
+  { code: "UK", name: "Kentucky", city: "Lexington, KY", color: "#0033a0", coach: "Will Stein",
+    hero: { tag: "Coaching · lead", headline: "Offensive coordinator hire signals a new identity", dek: "A pivot toward tempo after two years of grinding it out.", time: "8 hr ago" },
+    feed: [
+      { cat: "Injuries", time: "2 days ago", headline: "Starting center week-to-week with ankle injury", dek: "Camp reps will tell the staff how much time he actually needs." },
+      { cat: "Recruiting", time: "4 days ago", headline: "Ohio running back picks the Cats over two Big Ten offers", dek: "A rare recruiting win out of the Midwest." }
+    ]
+  },
+  { code: "LSU", name: "LSU", city: "Baton Rouge, LA", color: "#461d7c", coach: "Lane Kiffin",
+    hero: { tag: "Injuries · lead", headline: "Starting safety cleared for full contact ahead of camp", dek: "Good news from the training room down on the bayou.", time: "5 hr ago" },
+    feed: [
+      { cat: "Recruiting", time: "1 day ago", headline: "Five-star receiver narrows list to three, LSU included", dek: "The in-state pitch is as strong as it's ever been." },
+      { cat: "Schedule", time: "3 days ago", headline: "Night game lineup announced for Death Valley", dek: "Three primetime kicks confirmed for the home slate." }
+    ]
+  },
+  { code: "MSST", name: "Mississippi State", city: "Starkville, MS", color: "#660000", coach: "Jeff Lebby",
+    hero: { tag: "Roster · lead", headline: "Running back room adds a juco transfer", dek: "A name that put up real numbers a level down now gets an SEC shot.", time: "9 hr ago" },
+    feed: [
+      { cat: "Coaching", time: "2 days ago", headline: "New strength staff brought in for the offseason", dek: "A full reset in the weight room after a rough finish." }
+    ]
+  },
+  { code: "MIZ", name: "Missouri", city: "Columbia, MO", color: "#f1b82d", coach: "Eliah Drinkwitz",
+    hero: { tag: "Recruiting · lead", headline: "Four-star edge rusher commits over the weekend", dek: "A pipeline that's quietly become one of the conference's best keeps producing.", time: "7 hr ago" },
+    feed: [
+      { cat: "Schedule", time: "1 day ago", headline: "Homecoming opponent locked in for the fall", dek: "A winnable game on paper, exactly where the staff wants it." },
+      { cat: "Roster", time: "4 days ago", headline: "Wide receiver depth chart starts to settle", dek: "A true freshman is forcing his way into the rotation early." }
+    ]
+  },
+  { code: "OLE", name: "Ole Miss", city: "Oxford, MS", color: "#ce1126", coach: "Pete Golding",
+    hero: { tag: "Transfer portal · lead", headline: "Ole Miss adds a portal quarterback with starting experience", dek: "The room gets a proven arm just in time for camp.", time: "3 hr ago" },
+    feed: [
+      { cat: "Coaching", time: "2 days ago", headline: "Defensive line coach departs for NFL role", dek: "A loss that sends the staff back to the hiring board mid-summer." },
+      { cat: "Injuries", time: "5 days ago", headline: "Starting linebacker recovering ahead of schedule", dek: "An early return that changes how camp reps will be split." }
+    ]
+  },
+  { code: "OU", name: "Oklahoma", city: "Norman, OK", color: "#841617", coach: "Brent Venables",
+    hero: { tag: "Roster · lead", headline: "Quarterback competition stays open into August", dek: "The staff isn't naming a starter yet, and that's by design.", time: "6 hr ago" },
+    feed: [
+      { cat: "Recruiting", time: "1 day ago", headline: "Texas offensive lineman commits to the Sooners", dek: "A pipeline that didn't exist two years ago keeps paying off." },
+      { cat: "Schedule", time: "4 days ago", headline: "First Big Game on the new-look slate gets its kickoff window", dek: "A late afternoon start in front of a sellout crowd." }
+    ]
+  },
+  { code: "SC", name: "South Carolina", city: "Columbia, SC", color: "#73000a", coach: "Shane Beamer",
+    hero: { tag: "Coaching · lead", headline: "Special teams coordinator added to the staff", dek: "A unit overhaul after a season of costly mistakes.", time: "10 hr ago" },
+    feed: [
+      { cat: "Recruiting", time: "2 days ago", headline: "Three-star safety flips commitment to the Gamecocks", dek: "A late recruiting win that the staff is calling a steal." }
+    ]
+  },
+  { code: "TENN", name: "Tennessee", city: "Knoxville, TN", color: "#ff8200", coach: "Josh Heupel",
+    hero: { tag: "Recruiting · lead", headline: "Five-star quarterback sets visit for the fall", dek: "The kind of visit that can decide a class before signing day even opens.", time: "4 hr ago" },
+    feed: [
+      { cat: "Roster", time: "1 day ago", headline: "Wide receiver room gets healthier by the week", dek: "Two starters are back at full speed ahead of camp." },
+      { cat: "Schedule", time: "3 days ago", headline: "Neyland Stadium night game locked in for October", dek: "A primetime slot against a ranked opponent." }
+    ]
+  },
+  { code: "TEX", name: "Texas", city: "Austin, TX", color: "#bf5700", coach: "Steve Sarkisian",
+    hero: { tag: "Coaching · lead", headline: "Defensive staff adds a respected secondary coach", dek: "A hire built to fix the one unit that cost them in the biggest games.", time: "2 hr ago" },
+    feed: [
+      { cat: "Recruiting", time: "1 day ago", headline: "Top-ranked in-state class continues to build", dek: "Another five-star stays home for the Horns." },
+      { cat: "Injuries", time: "5 days ago", headline: "Starting tackle progressing well in rehab", dek: "On track to be full-go by the start of camp." }
+    ]
+  },
+  { code: "TAMU", name: "Texas A&M", city: "College Station, TX", color: "#500000", coach: "Mike Elko",
+    hero: { tag: "Roster · lead", headline: "Defensive line depth chart takes shape early", dek: "A loaded room means real competition all the way through camp.", time: "8 hr ago" },
+    feed: [
+      { cat: "Recruiting", time: "2 days ago", headline: "Four-star running back commits over a long list of offers", dek: "The staff's pitch on touches won out." },
+      { cat: "Schedule", time: "6 days ago", headline: "Rivalry game kickoff time announced", dek: "An early window, but the stakes won't be lowered." }
+    ]
+  },
+  { code: "VAN", name: "Vanderbilt", city: "Nashville, TN", color: "#cfae70", coach: "Clark Lea",
+    hero: { tag: "Coaching · lead", headline: "Offensive coordinator gets a contract extension", dek: "Stability at the top after the program's best season in over a decade.", time: "1 day ago" },
+    feed: [
+      { cat: "Recruiting", time: "3 days ago", headline: "Three-star receiver picks Vandy over two Group of Five offers", dek: "A development pitch that's starting to land with recruits." }
+    ]
+  }
+];
+
+const ticker = document.getElementById('ticker');
+
+function buildTicker() {
+  ticker.innerHTML = '';
+  const brand = document.createElement('div');
+  brand.className = 'ticker-brand';
+  brand.innerHTML = '<strong>SEC WIRE</strong><span>16 programs</span><span class="sync-status syncing" id="sync-status"><span class="sync-dot"></span><span class="sync-label">syncing</span></span>';
+  ticker.appendChild(brand);
+
+  const scroll = document.createElement('div');
+  scroll.className = 'ticker-scroll';
+  ticker.appendChild(scroll);
+
+  const track = document.createElement('div');
+  track.className = 'ticker-track';
+  scroll.appendChild(track);
+
+  TEAMS.forEach(team => {
+    const btn = document.createElement('button');
+    btn.className = 'ticker-tile';
+    btn.setAttribute('data-code', team.code);
+    btn.innerHTML = `<span class="ticker-dot" style="background:${team.color}; color:${team.color};"></span>${team.code}`;
+    btn.addEventListener('click', () => selectTeam(team.code));
+    track.appendChild(btn);
+  });
+
+  const triviaTrigger = document.createElement('button');
+  triviaTrigger.className = 'trivia-trigger';
+  triviaTrigger.id = 'trivia-trigger';
+  triviaTrigger.setAttribute('aria-haspopup', 'dialog');
+  triviaTrigger.textContent = 'Play SEC Trivia';
+  ticker.appendChild(triviaTrigger);
+}
+
+buildTicker();
+
+function updateFavicon(color) {
+  const encodedColor = encodeURIComponent(color);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230a0a0c'/><rect x='4' y='4' width='5' height='24' fill='${encodedColor}'/><text x='14' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23ededE7'>S</text></svg>`;
+  document.getElementById('favicon').href = `data:image/svg+xml,${svg}`;
+}
+
+function lightenForContrast(hex) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  const luminance = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+  const relLum = (rr, gg, bb) => 0.2126 * luminance(rr) + 0.7152 * luminance(gg) + 0.0722 * luminance(bb);
+  const bgLum = relLum(10, 10, 12);
+  let mix = 0;
+  let lr = r, lg = g, lb = b;
+  while (mix < 1) {
+    const contrast = (Math.max(relLum(lr, lg, lb), bgLum) + 0.05) / (Math.min(relLum(lr, lg, lb), bgLum) + 0.05);
+    if (contrast >= 4.5) break;
+    mix += 0.05;
+    lr = Math.round(r + (237 - r) * mix);
+    lg = Math.round(g + (234 - g) * mix);
+    lb = Math.round(b + (230 - b) * mix);
+  }
+  return `rgb(${lr}, ${lg}, ${lb})`;
+}
+
+function renderHero(team, hero) {
+  document.getElementById('hero-tag').textContent = hero.tag;
+  document.getElementById('hero-team-name').textContent = team.name;
+  document.getElementById('hero-headline').textContent = hero.headline;
+  document.getElementById('hero-dek').textContent = hero.dek;
+  document.getElementById('hero-time').textContent = hero.time;
+  document.getElementById('hero-city').textContent = team.city;
+
+  document.getElementById('hero-emblem-code').textContent = team.code;
+  document.getElementById('hero-emblem-caption').textContent = team.name;
+  const logoEl = document.getElementById('hero-emblem-logo');
+  const logoUrl = `assets/logos/${team.code}.png`;
+  const probe = new Image();
+  probe.onload = () => {
+    logoEl.style.setProperty('--logo-img', `url('${logoUrl}')`);
+    logoEl.setAttribute('data-has-logo', 'true');
+  };
+  probe.onerror = () => {
+    logoEl.style.removeProperty('--logo-img');
+    logoEl.removeAttribute('data-has-logo');
+  };
+  probe.src = logoUrl;
+
+  const heroInner = document.querySelector('.hero-inner');
+  heroInner.style.animation = 'none';
+  requestAnimationFrame(() => {
+    heroInner.style.animation = '';
+    heroInner.querySelectorAll(':scope > *').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+  });
+}
+
+function updateHero(team, story) {
+  renderHero(team, {
+    tag: `${story.cat} · selected`,
+    headline: story.headline,
+    dek: story.dek,
+    time: story.time
+  });
+}
+
+function selectTeam(code) {
+  const team = TEAMS.find(t => t.code === code);
+  if (!team) return;
+
+  document.documentElement.style.setProperty('--accent', team.color);
+  document.documentElement.style.setProperty('--accent-soft', team.color + '29');
+  document.documentElement.style.setProperty('--accent-text', lightenForContrast(team.color));
+  updateFavicon(team.color);
+
+  const hash = team.code.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1000, 7);
+  const offsetX = 35 + (hash % 30);
+  const offsetY = 45 + ((hash >> 2) % 20);
+  document.documentElement.style.setProperty('--hero-photo-pos', `${offsetX}% ${offsetY}%`);
+
+  document.querySelectorAll('.ticker-tile').forEach(tile => {
+    const isActive = tile.getAttribute('data-code') === code;
+    tile.classList.toggle('active', isActive);
+    if (isActive) tile.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+
+  const hero = team.hero || { tag: 'No recent news', headline: `${team.name} — no fresh stories found`, dek: 'Check back after the next refresh.', time: '—' };
+  renderHero(team, hero);
+
+  const list = document.getElementById('feed-list');
+  list.innerHTML = '';
+
+  function buildStoryRow(story, variant) {
+    const row = document.createElement('article');
+    row.className = variant ? `story-row ${variant}` : 'story-row';
+    row.tabIndex = 0;
+    row.setAttribute('role', 'button');
+    row.setAttribute('aria-expanded', 'false');
+    row.innerHTML = `
+      <div class="story-cat">${story.cat}<span class="story-time">${story.time}</span></div>
+      <div class="story-body">
+        <h3 class="story-headline">${story.headline}</h3>
+        <p class="story-dek">${story.dek}</p>
+        <div class="story-detail">
+          <p class="story-byline">${team.name} desk · filed ${story.time}</p>
+          <p class="story-source">${story.source ? `via ${story.source}` : 'Aggregated coverage'}. <a href="${story.link || '#'}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Read the full story &rarr;</a></p>
+        </div>
+      </div>
+      <div class="story-arrow" aria-hidden="true">&rsaquo;</div>
+    `;
+    const toggle = () => {
+      const open = row.classList.toggle('open');
+      row.setAttribute('aria-expanded', String(open));
+      if (open) updateHero(team, story);
+    };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    return row;
+  }
+
+  team.feed.forEach((story, i) => {
+    if (i === 0) {
+      list.appendChild(buildStoryRow(story, 'feature'));
+      return;
+    }
+    if (i === 1 && team.feed[2]) {
+      const pair = document.createElement('div');
+      pair.className = 'story-row-pair';
+      pair.appendChild(buildStoryRow(story, 'compact'));
+      pair.appendChild(buildStoryRow(team.feed[2], 'compact'));
+      list.appendChild(pair);
+      return;
+    }
+    if (i === 2 && team.feed[1]) return;
+    list.appendChild(buildStoryRow(story));
+  });
+
+  document.title = `${team.name} — SEC Team Wire`;
+}
+
+selectTeam('ALA');
+
+/* ---------- Scroll progress + hero parallax ---------- */
+const scrollProgress = document.getElementById('scroll-progress');
+const heroPhotoEl = document.getElementById('hero-photo');
+const reduceMotionScroll = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scrollTicking = false;
+
+function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+  scrollProgress.style.width = pct + '%';
+
+  if (!reduceMotionScroll) {
+    const heroRect = heroPhotoEl.parentElement.getBoundingClientRect();
+    if (heroRect.bottom > 0 && heroRect.top < window.innerHeight) {
+      heroPhotoEl.style.transform = `translate3d(0, ${window.scrollY * 0.12}px, 0)`;
+    }
+  }
+  scrollTicking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(onScroll);
+  }
+}, { passive: true });
+onScroll();
+
+/* ---------- Live data load (data/teams.json, written by scripts/fetch-news.js) ---------- */
+fetch('data/teams.json', { cache: 'no-store' })
+  .then(res => { if (!res.ok) throw new Error('no data file yet'); return res.json(); })
+  .then(data => {
+    if (!data.teams || !data.teams.length) throw new Error('empty data file');
+    const activeCode = document.querySelector('.ticker-tile.active')?.getAttribute('data-code') || 'ALA';
+    TEAMS = data.teams;
+    buildTicker();
+    selectTeam(TEAMS.some(t => t.code === activeCode) ? activeCode : TEAMS[0].code);
+    console.log(`Loaded live data fetched at ${data.generatedAt}`);
+    setSyncStatus('live', 'live');
+  })
+  .catch(() => {
+    console.log('Live data/teams.json not found — showing sample fallback content. Run "npm run fetch-news" to generate it.');
+    setSyncStatus('offline', 'sample data');
+  });
+
+function setSyncStatus(state, label) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  el.classList.remove('syncing', 'live', 'offline');
+  el.classList.add(state);
+  const labelEl = el.querySelector('.sync-label');
+  if (labelEl) labelEl.textContent = label;
+}
+
+/* ---------- Cursor glow (fine pointer only, GPU-transform driven) ---------- */
+const supportsHover = window.matchMedia('(pointer: fine)').matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (supportsHover && !reducedMotion) {
+  const glow = document.getElementById('cursor-glow');
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+  let active = false;
+  let rafId = null;
+
+  function deactivate() {
+    active = false;
+    glow.classList.remove('active');
+  }
+
+  document.addEventListener('pointermove', e => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!active) {
+      active = true;
+      glow.classList.add('active');
+      if (rafId === null) rafId = requestAnimationFrame(tick);
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', deactivate);
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) deactivate(); });
+  window.addEventListener('blur', deactivate);
+
+  function tick() {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    glow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+    const settled = Math.abs(targetX - currentX) < 0.5 && Math.abs(targetY - currentY) < 0.5;
+    if (!active && settled) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+/* ---------- SEC Trivia ---------- */
+const TRIVIA_BANK = [
+  { q: "Which SEC team has won the most College Football Playoff national championships (2014 season–present)?", options: ["Alabama", "Georgia", "LSU", "Florida"], answer: 0 },
+  { q: "Joe Burrow won the Heisman Trophy in 2019 playing for which SEC school?", options: ["Alabama", "Georgia", "LSU", "Auburn"], answer: 2 },
+  { q: "Mark Ingram II won Alabama's first Heisman Trophy in which season?", options: ["2008", "2009", "2011", "2012"], answer: 1 },
+  { q: "Tim Tebow won the Heisman Trophy in 2007 playing for which school?", options: ["Florida", "Georgia", "Tennessee", "South Carolina"], answer: 0 },
+  { q: "Cam Newton won the Heisman Trophy in 2010 playing for which school?", options: ["Alabama", "Auburn", "LSU", "Ole Miss"], answer: 1 },
+  { q: "Nick Saban won his first national championship at Alabama after which regular season?", options: ["2007", "2008", "2009", "2011"], answer: 2 },
+  { q: "Urban Meyer won national championships at Florida after which two seasons?", options: ["2004 and 2007", "2006 and 2008", "2005 and 2009", "2006 and 2009"], answer: 1 },
+  { q: "Which two schools joined the SEC in 2012?", options: ["Oklahoma and Texas", "Texas A&M and Missouri", "West Virginia and TCU", "Louisville and Cincinnati"], answer: 1 },
+  { q: "Which two schools joined the SEC in 2024?", options: ["Oklahoma and Texas", "Clemson and Florida State", "Texas A&M and Missouri", "Memphis and Houston"], answer: 0 },
+  { q: "Which SEC school has won the most total national championships in football since 1990?", options: ["Florida", "Alabama", "LSU", "Tennessee"], answer: 1 },
+  { q: "The first SEC Championship Game was played in 1992. Which team won it?", options: ["Florida", "Tennessee", "Alabama", "Georgia"], answer: 2 },
+  { q: "Tennessee's 1998 national championship team was coached by whom?", options: ["Phillip Fulmer", "Johnny Majors", "Lane Kiffin", "Butch Jones"], answer: 0 },
+  { q: "LSU's 2003 national championship team was coached by whom?", options: ["Les Miles", "Nick Saban", "Ed Orgeron", "Gerry DiNardo"], answer: 1 },
+  { q: "LSU's 2007 national championship team was coached by whom?", options: ["Nick Saban", "Les Miles", "Skip Bertman", "Ed Orgeron"], answer: 1 },
+  { q: "Florida's 1996 national championship team was coached by whom?", options: ["Urban Meyer", "Ron Zook", "Steve Spurrier", "Will Muschamp"], answer: 2 },
+  { q: "Georgia's 2021 national championship team was coached by whom?", options: ["Mark Richt", "Kirby Smart", "Mark Richt Jr.", "Todd Monken"], answer: 1 },
+  { q: "Auburn's 2010 national championship team was coached by whom?", options: ["Gus Malzahn", "Tommy Tuberville", "Gene Chizik", "Pat Dye"], answer: 2 },
+  { q: "Derrick Henry won the Heisman Trophy in 2015 playing for which school?", options: ["Alabama", "Georgia", "Auburn", "LSU"], answer: 0 },
+  { q: "Bryce Young won the Heisman Trophy in 2021 playing for which school?", options: ["Georgia", "Alabama", "Ole Miss", "Tennessee"], answer: 1 },
+  { q: "DeVonta Smith won the Heisman Trophy in 2020 as a player at which position?", options: ["Quarterback", "Running back", "Wide receiver", "Tight end"], answer: 2 },
+  { q: "Who became the SEC's first Black head football coach, hired at Mississippi State in 2004?", options: ["Sylvester Croom", "Dan Mullen", "Sylvester Stallone", "Joker Phillips"], answer: 0 },
+  { q: "In what year did the SEC Network launch?", options: ["2012", "2013", "2014", "2016"], answer: 2 },
+  { q: "The annual Alabama–Auburn rivalry game is nicknamed what?", options: ["The Egg Bowl", "The Iron Bowl", "The Deep South's Oldest Rivalry", "The Battle Line Rivalry"], answer: 1 },
+  { q: "The annual Ole Miss–Mississippi State rivalry game is nicknamed what?", options: ["The Egg Bowl", "The Iron Bowl", "The Magnolia Bowl", "The Battle for the Bones"], answer: 0 },
+  { q: "LSU's 2019 national championship team, led by Joe Burrow, finished the season with what record?", options: ["13-1", "14-0", "15-0", "12-2"], answer: 2 },
+  { q: "South Carolina's athletic teams are nicknamed the:", options: ["Gamecocks", "Wildcats", "Volunteers", "Razorbacks"], answer: 0 },
+  { q: "Vanderbilt's athletic teams are nicknamed the:", options: ["Commodores", "Rebels", "Aggies", "Bulldogs"], answer: 0 },
+  { q: "Kentucky's athletic teams are nicknamed the:", options: ["Tigers", "Wildcats", "Volunteers", "Razorbacks"], answer: 1 },
+  { q: "Texas A&M's athletic teams are nicknamed the:", options: ["Aggies", "Longhorns", "Cowboys", "Rangers"], answer: 0 },
+  { q: "Missouri's athletic teams are nicknamed the:", options: ["Tigers", "Bears", "Bulldogs", "Mustangs"], answer: 0 },
+  { q: "LSU's Tiger Stadium carries which famous nickname, tied to its intimidating night-game atmosphere?", options: ["The Swamp", "Death Valley", "The Grove", "Between the Hedges"], answer: 1 },
+  { q: "Texas A&M fans' tradition of standing the entire game, ready to play if called upon, is known as:", options: ["The Wave", "The 12th Man", "The Sea of Maroon", "Gig 'Em Nation"], answer: 1 }
+];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const trivia = {
+  overlay: document.getElementById('trivia-overlay'),
+  closeBtn: document.getElementById('trivia-close'),
+  body: document.getElementById('trivia-body'),
+  questions: [],
+  index: 0,
+  score: 0
+};
+
+function triviaStart() {
+  trivia.lastFocused = document.activeElement;
+  trivia.questions = shuffle(TRIVIA_BANK).slice(0, 10).map(q => {
+    const options = q.options.map((text, i) => ({ text, correct: i === q.answer }));
+    return { q: q.q, options: shuffle(options) };
+  });
+  trivia.index = 0;
+  trivia.score = 0;
+  trivia.overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  triviaRenderQuestion();
+  requestAnimationFrame(() => trivia.closeBtn.focus());
+}
+
+function triviaFocusTrap(e) {
+  if (e.key !== 'Tab' || !trivia.overlay.classList.contains('open')) return;
+  const focusable = trivia.overlay.querySelectorAll('button, a[href]');
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function triviaRenderQuestion() {
+  const total = trivia.questions.length;
+  const current = trivia.questions[trivia.index];
+
+  let progressHTML = '';
+  for (let i = 0; i < total; i++) {
+    progressHTML += `<span class="${i < trivia.index ? 'done' : ''}"></span>`;
+  }
+
+  trivia.body.innerHTML = `
+    <div class="trivia-progress">${progressHTML}</div>
+    <p class="trivia-question">${trivia.index + 1}. ${current.q}</p>
+    <div class="trivia-options" id="trivia-options"></div>
+    <button class="trivia-next" id="trivia-next">${trivia.index === total - 1 ? 'See results' : 'Next question'}</button>
+  `;
+
+  const optionsWrap = document.getElementById('trivia-options');
+  current.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'trivia-option';
+    btn.textContent = opt.text;
+    btn.addEventListener('click', () => triviaAnswer(opt, btn));
+    optionsWrap.appendChild(btn);
+  });
+}
+
+function triviaAnswer(selected, btn) {
+  const allButtons = document.querySelectorAll('#trivia-options .trivia-option');
+  const optionList = trivia.questions[trivia.index].options;
+  allButtons.forEach((b, i) => {
+    b.disabled = true;
+    if (optionList[i].correct) {
+      b.classList.add('correct');
+      b.insertAdjacentHTML('beforeend', '<span class="trivia-tag">Correct</span>');
+    } else if (b === btn) {
+      b.classList.add('incorrect');
+      b.insertAdjacentHTML('beforeend', '<span class="trivia-tag">Your answer</span>');
+    }
+  });
+
+  if (selected.correct) trivia.score++;
+  document.getElementById('trivia-next').classList.add('show');
+  document.getElementById('trivia-next').focus();
+}
+
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'trivia-next') {
+    trivia.index++;
+    if (trivia.index < trivia.questions.length) {
+      triviaRenderQuestion();
+    } else {
+      triviaRenderResult();
+    }
+  }
+});
+
+function triviaRenderResult() {
+  const total = trivia.questions.length;
+  const radius = 60;
+  const circumference = 2 * Math.PI * radius;
+  const fraction = total > 0 ? trivia.score / total : 0;
+
+  trivia.body.innerHTML = `
+    <div class="trivia-result">
+      <p class="trivia-eyebrow">Final score</p>
+      <div class="trivia-ring-wrap">
+        <svg viewBox="0 0 140 140">
+          <circle class="trivia-ring-track" cx="70" cy="70" r="${radius}"></circle>
+          <circle class="trivia-ring-fill" id="trivia-ring-fill" cx="70" cy="70" r="${radius}"
+            stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}"></circle>
+        </svg>
+        <div class="trivia-ring-label">
+          <span class="trivia-score">${trivia.score}</span>
+          <span class="trivia-score-of">of ${total}</span>
+        </div>
+      </div>
+      <p>You got ${trivia.score} out of ${total} correct!</p>
+      <div class="trivia-actions">
+        <button class="primary" id="trivia-replay">Play again</button>
+        <button class="secondary" id="trivia-done">Close</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('trivia-replay').addEventListener('click', triviaStart);
+  document.getElementById('trivia-done').addEventListener('click', triviaClose);
+
+  requestAnimationFrame(() => {
+    const ring = document.getElementById('trivia-ring-fill');
+    ring.style.strokeDashoffset = String(circumference * (1 - fraction));
+  });
+}
+
+function triviaClose() {
+  trivia.overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  if (trivia.lastFocused) trivia.lastFocused.focus();
+}
+
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'trivia-trigger') triviaStart();
+});
+trivia.closeBtn.addEventListener('click', triviaClose);
+trivia.overlay.addEventListener('click', e => {
+  if (e.target === trivia.overlay) triviaClose();
+});
+document.addEventListener('keydown', e => {
+  if (!trivia.overlay.classList.contains('open')) return;
+  if (e.key === 'Escape') triviaClose();
+  triviaFocusTrap(e);
+});
+</script>
+
+</body>
+</html>

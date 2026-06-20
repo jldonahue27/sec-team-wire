@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__visualize__show_widget",
+      "WebFetch(domain:drive.google.com)"
+    ]
+  }
+}
